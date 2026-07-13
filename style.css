@@ -1,0 +1,245 @@
+:root {
+    --bg-imperial: #0d090a;
+    --gold-bright: #ffd700;
+    --gold-dark: #b38f00;
+    --crimson: #a61c24;
+    --crimson-glow: #ff2a35;
+    --text-gold: #f3e5ab;
+    --card-bg: rgba(20, 10, 12, 0.85);
+}
+
+body {
+    font-family: 'Cinzel', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    background-color: var(--bg-imperial);
+    color: var(--text-gold);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* 제국 황실 스타일 배경 (붉은 안개와 금빛 먼지 효과 느낌) */
+.imperial-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 20%, #2b080c 0%, #0d090a 70%);
+    z-index: -2;
+}
+
+.throne-glow {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(166, 28, 36, 0.25) 0%, rgba(212, 175, 55, 0.05) 40%, rgba(0, 0, 0, 0) 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    animation: imperialPulse 8s infinite alternate ease-in-out;
+}
+
+@keyframes imperialPulse {
+    0% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.7; }
+    100% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+/* 황실 문양이 가득한 고급스러운 카드 */
+.card {
+    background: var(--card-bg);
+    border: 3px double var(--gold-dark);
+    outline: 1px solid rgba(255, 215, 0, 0.2);
+    outline-offset: -10px;
+    border-radius: 4px; /* 제국 느낌은 둥근 것보다 각진 기하학 구조가 어울립니다 */
+    padding: 50px 35px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(166, 28, 36, 0.4);
+    text-align: center;
+    box-sizing: border-box;
+    position: relative;
+}
+
+/* 상단 깃털/칼 장식 오브제 */
+.emblem {
+    font-size: 2.5rem;
+    color: var(--gold-bright);
+    text-shadow: 0 0 15px var(--gold-dark);
+    margin-bottom: 10px;
+    animation: float 4s infinite ease-in-out;
+}
+
+.card-top-deco {
+    font-size: 1.5rem;
+    color: var(--gold-dark);
+    margin-bottom: -10px;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* 제국 스타일 골드 타이틀 */
+.imperial-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--gold-bright);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5), 2px 2px 4px #000;
+    margin-bottom: 15px;
+}
+
+/* 중간 구분선 장식 */
+.gold-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+    color: var(--gold-bright);
+}
+.gold-divider span {
+    display: inline-block;
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+    margin: 0 15px;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #dfd5c6;
+    line-height: 1.8;
+    margin-bottom: 45px;
+}
+
+/* 고풍스러운 황실 게이지 바 */
+.progress-container {
+    width: 100%;
+    height: 4px;
+    background-color: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    margin: 20px 0 35px 0;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--crimson), var(--gold-bright));
+    box-shadow: 0 0 8px var(--crimson-glow);
+    transition: width 0.4s ease;
+}
+
+.q-num {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--crimson-glow);
+    margin-bottom: 20px;
+}
+
+#question-text {
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #fff;
+    margin-bottom: 40px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    min-height: 65px;
+}
+
+/* 양장본 책 테두리 느낌의 선택지 버튼 */
+.btn-select {
+    display: block;
+    width: 100%;
+    padding: 18px 25px;
+    background: rgba(40, 20, 25, 0.6);
+    border: 1px solid var(--gold-dark);
+    color: var(--text-gold);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    line-height: 1.5;
+}
+
+.btn-select:hover {
+    background: var(--crimson);
+    border-color: var(--gold-bright);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(166, 28, 36, 0.6);
+    transform: scale(1.02);
+}
+
+.or-deco {
+    font-size: 1.2rem;
+    color: rgba(255, 215, 0, 0.3);
+    margin: 10px 0;
+}
+
+/* 웅장한 크림슨&골드 메인 버튼 */
+.btn-imperial {
+    padding: 16px 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--crimson) 0%, #660007 100%);
+    border: 2px solid var(--gold-bright);
+    border-radius: 0;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5), 0 0 10px rgba(212, 175, 55, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-imperial:hover {
+    background: linear-gradient(135deg, #c42731 0%, var(--crimson) 100%);
+    box-shadow: 0 0 25px var(--crimson-glow), 0 0 10px var(--gold-bright);
+    letter-spacing: 3px;
+}
+
+/* 결과 대형 타이틀 */
+.result-title {
+    font-size: 1.1rem;
+    color: var(--gold-dark);
+    letter-spacing: 5px;
+}
+
+.result-mbti {
+    font-size: 5rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 4px;
+    text-shadow: 0 0 20px var(--crimson-glow), 0 0 40px var(--gold-bright);
+    margin: 15px 0;
+}
+
+#result-desc {
+    font-size: 1.1rem;
+    color: #eae1d4;
+    line-height: 1.8;
+    margin-bottom: 45px;
+    padding: 0 10px;
+}
+
+/* 페이지 연출 */
+.page { display: none; }
+.page.active { 
+    display: block; 
+    animation: imperialFadeIn 0.7s ease-out forwards;
+}
+
+@keyframes imperialFadeIn {
+    from { opacity: 0; transform: scale(0.97); filter: blur(4px); }
+    to { opacity: 1; transform: scale(1); filter: blur(0); }
+}
