@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE IMPERIAL MBTI RITUAL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="imperial-bg"></div>
+<div class="throne-glow"></div>
+
+<div class="container">
+    <div id="start-page" class="card page active">
+        <div class="emblem">⚜️</div>
+        <div class="imperial-title">IMPERIAL MBTI</div>
+        <div class="gold-divider"><span></span>👑<span></span></div>
+        <p class="subtitle">제국의 영혼을 판가름하는 성소에 오신 것을 환영합니다.<br>당신의 혈통에 새겨진 진짜 군주의 자질을 증명하십시오.</p>
+        <button class="btn-imperial" onclick="startTest()">성흔의 의식 시작</button>
+    </div>
+
+    <div id="question-page" class="card page">
+        <div class="card-top-deco">⚔️</div>
+        
+        <div class="progress-container">
+            <div id="progress" class="progress"></div>
+        </div>
+        
+        <div id="question-number" class="q-num">DECREE. 01</div>
+        <h2 id="question-text">황제의 질문이 이 자리에 각인됩니다.</h2>
+        
+        <div class="btn-group">
+            <button id="answer-a" class="btn-select" onclick="selectAnswer('A')">선택지 A</button>
+            <div class="or-deco">☩</div>
+            <button id="answer-b" class="btn-select" onclick="selectAnswer('B')">선택지 B</button>
+        </div>
+    </div>
+
+    <div id="result-page" class="card page">
+        <div class="emblem">🦅</div>
+        <h1 class="result-title">YOUR IMPERIAL CLASS</h1>
+        <div id="result-mbti" class="result-mbti">ESTJ</div>
+        <div class="gold-divider"><span></span>🛡️<span></span></div>
+        <p id="result-desc">당신은 제국을 호령할 절대적인 왕좌의 주인...</p>
+        <button class="btn-imperial" onclick="restartTest()">의식 재시험</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
